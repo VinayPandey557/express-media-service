@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model AdminUser {
+  id Int @id @default(autoincrement())
+  email String  @unique
+  hashedPassword String
+  createdAt DateTime @default(now())
+
+} 
+
+
+model MediaAsset {
+  id Int @id @default(autoincrement())
+  title String
+  type String
+  file_url String
+  created_at DateTime @default(now())
+  views MediaViewLog[]
+}
+
+
+model MediaViewLog {
+  id Int @id @default(autoincrement())
+  media_id Int
+  viewed_by_ip String
+  timestamp DateTime @default(now())
+  media  MediaAsset @relation(fields: [media_id], references: [id])
+}
